@@ -13,7 +13,7 @@ header{position:sticky;top:0;z-index:10;background:#fbf7f2ed;backdrop-filter:blu
 .nav{max-width:1160px;margin:auto;padding:17px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{font-family:Georgia,serif;font-size:25px;letter-spacing:5px;font-weight:bold}.logo span{color:var(--gold)}
 .links{display:flex;gap:27px;font-size:13px;letter-spacing:1px;text-transform:uppercase}.links a:hover{color:var(--gold)}
-.cart{border:1px solid var(--ink);background:transparent;padding:10px 15px;border-radius:30px;font-size:13px}
+.cart{border:1px solid var(--ink);background:transparent;padding:10px 15px;border-radius:30px;font-size:13px;color:#171717}.account-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);background:#fff;color:#171717;padding:10px 14px;border-radius:30px;font-size:13px;font-weight:600;white-space:nowrap}.account-link:hover{background:#f0e8df}.account-link svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .menu-btn{display:none;background:none;border:0;font-size:24px}
 .hero{max-width:1160px;margin:auto;padding:68px 24px 75px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:55px}
 .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:bold}
@@ -57,6 +57,7 @@ h2{font:normal clamp(32px,4vw,46px) Georgia,serif;margin:12px 0}
 .preview-field input{display:block;width:100%;padding:12px;border:1px solid var(--line);background:var(--cream);margin-top:7px;font:inherit;color:var(--ink)}
 .preview-note{background:#f4eee7;border-left:3px solid var(--gold);padding:12px 14px;font-size:12px;line-height:1.6;color:#66574b}
 .preview-action{display:inline-block;background:#e9e3dd;color:#776b62;padding:12px 16px;border:0;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:not-allowed}
+.auth-switch{display:flex;gap:8px;margin:12px 0}.auth-switch button{border:1px solid #b9aaa0;background:#fff;padding:9px 13px;font-size:12px;font-weight:600;color:#171717;border-radius:3px}.auth-switch button.active{background:#ead8d5;color:#171717;border-color:#b58a55}.auth-form[hidden],#accountWelcome[hidden]{display:none}.auth-message{min-height:20px}.favorite-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}.favorite-row button{border:1px solid var(--line);background:transparent;padding:6px 9px;font-size:11px}
 .favorite-btn{background:transparent;border:1px solid var(--line);padding:9px 10px;font-size:11px;color:var(--muted)}.favorite-btn.active{border-color:var(--gold);color:#8b6337;background:#faf2e7}#registerForm .primary{margin-top:8px;cursor:pointer}#registerMessage{min-height:20px}#accountWelcome .add{margin-top:12px}#accountWelcome[hidden]{display:none}
 .preview-favorite{border:1px solid var(--line);padding:16px;background:var(--cream);margin-top:15px}
 .preview-favorite strong{font:normal 19px Georgia,serif;display:block;margin-bottom:5px}
@@ -67,7 +68,7 @@ footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;f
 .notice{font-size:12px;color:var(--muted);line-height:1.6}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:45px;gap:30px}.hero-art{min-height:330px}.products{grid-template-columns:repeat(2,1fr)}.links{display:none;position:absolute;top:65px;left:0;right:0;background:var(--cream);padding:20px 24px;flex-direction:column;border-bottom:1px solid var(--line)}.links.show{display:flex}.menu-btn{display:block}.nav{padding:14px 18px}}
 @media(max-width:600px){.account-preview{grid-template-columns:1fr;padding:20px}}
-@media(max-width:480px){.products{grid-template-columns:1fr}.product-art{height:220px}.logo{font-size:21px}.cart{padding:9px 11px}}
+@media(max-width:480px){.products{grid-template-columns:1fr}.product-art{height:220px}.logo{font-size:21px}.cart{padding:9px 11px}.account-link{padding:9px 10px;gap:5px;font-size:11px}.account-link svg{width:15px;height:15px}}
 </style>
 </head>
 <body>
@@ -79,6 +80,7 @@ footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;f
     </div>
     <div style="display:flex;align-items:center;gap:12px">
       <button class="cart" id="openCart" aria-label="Abrir carrito">Carrito (<span id="cartCount">0</span>)</button>
+      <a class="account-link" href="#cuenta" aria-label="Crear mi cuenta o iniciar sesión"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.4 3.2-5.2 7.2-5.2s6.5 1.8 7.2 5.2"></path></svg><span>Crear mi cuenta / Iniciar sesión</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
     </div>
   </nav>
@@ -176,36 +178,42 @@ footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;f
 <section class="section" id="cuenta">
   <div class="section-head">
     <div class="eyebrow">Tu espacio personal</div><h2>Una cuenta, tus favoritos.</h2>
-    <p>Regístrate en la demostración de ÉLIXIR y conserva tu perfil en este navegador.</p>
+    <p>Crea una cuenta o inicia sesión para guardar tus perfumes favoritos.</p>
   </div>
-  <div class="preview-note"><strong>Registro de demostración.</strong> Los datos de perfil se guardan únicamente en el almacenamiento local de este navegador. No se envían a un servidor ni crean una cuenta real. No uses una contraseña que utilices en otros sitios; la contraseña solo se valida durante el formulario y no se guarda.</div>
   <div class="account-preview">
-    <div id="accountFormPanel">
-      <h3>Crear mi cuenta</h3>
-      <p>Completa los campos para crear tu perfil de prueba.</p>
-      <form id="registerForm">
-        <label class="preview-field">Nombre<input id="registerName" type="text" placeholder="Tu nombre" autocomplete="name" required minlength="2" maxlength="60"></label>
-        <label class="preview-field">Correo electrónico<input id="registerEmail" type="email" placeholder="nombre@correo.com" autocomplete="email" required maxlength="120"></label>
-        <label class="preview-field">Contraseña de prueba<input id="registerPassword" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required minlength="8"></label>
-        <button class="primary" type="submit">Crear cuenta</button>
-        <p id="registerMessage" class="notice" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div id="accountWelcome" hidden>
-      <h3>¡Bienvenido/a!</h3>
-      <p id="welcomeText">Tu perfil de demostración está activo en este navegador.</p>
-      <div class="preview-favorite"><strong>Tu cuenta ÉLIXIR</strong><span class="notes" id="profileEmail"></span><p class="notice">Perfil guardado localmente en este navegador.</p></div>
-      <button class="add" id="logoutAccount" type="button">Cerrar sesión</button>
+    <div>
+      <div id="accountFormPanel">
+        <h3>Mi cuenta ÉLIXIR</h3>
+        <div class="auth-switch"><button type="button" id="showRegister" class="active">Crear cuenta</button><button type="button" id="showLogin">Iniciar sesión</button></div>
+        <form id="registerForm" class="auth-form">
+          <label class="preview-field">Correo electrónico<input id="registerEmail" type="email" placeholder="nombre@correo.com" autocomplete="email" required maxlength="120"></label>
+          <label class="preview-field">Contraseña<input id="registerPassword" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required minlength="8"></label>
+          <button class="primary" type="submit">Crear cuenta</button>
+          <p id="registerMessage" class="notice auth-message" role="status" aria-live="polite"></p>
+        </form>
+        <form id="loginForm" class="auth-form" hidden>
+          <label class="preview-field">Correo electrónico<input id="loginEmail" type="email" placeholder="nombre@correo.com" autocomplete="email" required maxlength="120"></label>
+          <label class="preview-field">Contraseña<input id="loginPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password" required></label>
+          <button class="primary" type="submit">Entrar</button>
+          <p id="loginMessage" class="notice auth-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="accountWelcome" hidden>
+        <h3>¡Bienvenido/a!</h3>
+        <p id="welcomeText">Tu sesión está activa.</p>
+        <div class="preview-favorite"><strong>Cuenta ÉLIXIR</strong><span class="notes" id="profileEmail"></span><p class="notice">Tus favoritos se guardan en tu cuenta.</p></div>
+        <button class="add" id="logoutAccount" type="button">Cerrar sesión</button>
+      </div>
+      <p id="accountStatus" class="notice" role="status" aria-live="polite"></p>
     </div>
     <div>
       <h3>Mis favoritos</h3>
-      <p>En esta versión de demostración puedes marcar perfumes para identificarlos como favoritos.</p>
-      <div id="favoriteList" class="preview-favorite"><strong>Aún no tienes favoritos</strong><p class="notice">Usa el botón “Favorito” en los productos del catálogo.</p></div>
-      <p class="notice">Los favoritos también se conservan en este navegador.</p>
+      <p>Inicia sesión para consultar y conservar tus perfumes favoritos incluso después de recargar la página.</p>
+      <div id="favoriteList" class="preview-favorite"><strong>Inicia sesión para ver tus favoritos</strong></div>
+      <p class="notice">Cada cuenta solo puede consultar y modificar sus propios favoritos.</p>
     </div>
   </div>
 </section>
-
 <section class="about" id="nosotros">
   <div class="about-inner"><div class="eyebrow">Nuestra esencia</div><h2>Un aroma para recordar.</h2>
   <p>En ÉLIXIR creemos que un perfume es más que una fragancia: es una forma de expresión. Queremos ayudarte a encontrar ese aroma especial que te acompañe y represente.</p></div>
@@ -228,7 +236,11 @@ footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;f
     <div class="cart-actions"><button id="copyOrder">Copiar pedido</button><button class="secondary" id="continue">Seguir viendo</button></div>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL = "https://krxitcdrgojvlfcshuhy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY"; // Sustituye este texto por tu Publishable key.
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const cart=[];
 const money=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
 const modal=document.getElementById('cartModal');
@@ -264,38 +276,134 @@ document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',(
 }));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('show'));
 document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('show')));
-// Registro local de demostración: nunca se guarda la contraseña.
-const PROFILE_KEY='elixir_demo_profile_v1';
-const FAVORITES_KEY='elixir_demo_favorites_v1';
-const readLocal=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}};
-let demoProfile=readLocal(PROFILE_KEY,null);
-let favorites=readLocal(FAVORITES_KEY,[]);
-function renderAccount(){
- const formPanel=document.getElementById('accountFormPanel');
- const welcome=document.getElementById('accountWelcome');
- formPanel.hidden=!!demoProfile;welcome.hidden=!demoProfile;
- if(demoProfile){document.getElementById('welcomeText').textContent='Hola, '+demoProfile.name+'. Tu perfil de demostración está activo.';document.getElementById('profileEmail').textContent=demoProfile.email;}
- document.querySelectorAll('.favorite-btn').forEach(btn=>{const card=btn.closest('.product');const name=card.querySelector('h3').textContent;const active=favorites.includes(name);btn.classList.toggle('active',active);btn.textContent=active?'♥ Favorito':'♡ Favorito';});
- const list=document.getElementById('favoriteList');
- list.innerHTML=favorites.length?favorites.map(name=>'<div class="cart-row"><strong>'+name+'</strong></div>').join(''):'<strong>Aún no tienes favoritos</strong><p class="notice">Usa el botón “Favorito” en los productos del catálogo.</p>';
+// Autenticación real y favoritos sincronizados con Supabase.
+let currentUser = null;
+let favorites = [];
+const accountFormPanel = document.getElementById('accountFormPanel');
+const accountWelcome = document.getElementById('accountWelcome');
+const favoriteList = document.getElementById('favoriteList');
+const accountStatus = document.getElementById('accountStatus');
+
+function showAuthMode(mode) {
+  const register = mode === 'register';
+  document.getElementById('registerForm').hidden = !register;
+  document.getElementById('loginForm').hidden = register;
+  document.getElementById('showRegister').classList.toggle('active', register);
+  document.getElementById('showLogin').classList.toggle('active', !register);
 }
-document.getElementById('registerForm').addEventListener('submit',e=>{
- e.preventDefault();
- const name=document.getElementById('registerName').value.trim();
- const email=document.getElementById('registerEmail').value.trim().toLowerCase();
- const password=document.getElementById('registerPassword').value;
- const message=document.getElementById('registerMessage');
- if(name.length<2||!email||password.length<8){message.textContent='Revisa los campos: usa un nombre, correo válido y contraseña de al menos 8 caracteres.';return;}
- try{demoProfile={name,email,createdAt:new Date().toISOString()};localStorage.setItem(PROFILE_KEY,JSON.stringify(demoProfile));document.getElementById('registerPassword').value='';message.textContent='';renderAccount();}
- catch(err){message.textContent='No se pudo guardar el perfil en este navegador. Revisa la configuración de almacenamiento.';demoProfile=null;}
+document.getElementById('showRegister').addEventListener('click', () => showAuthMode('register'));
+document.getElementById('showLogin').addEventListener('click', () => showAuthMode('login'));
+
+function renderAccount() {
+  const signedIn = !!currentUser;
+  accountFormPanel.hidden = signedIn;
+  accountWelcome.hidden = !signedIn;
+  if (signedIn) {
+    document.getElementById('welcomeText').textContent = 'Tu sesión está activa.';
+    document.getElementById('profileEmail').textContent = currentUser.email || '';
+  }
+  document.querySelectorAll('.favorite-btn').forEach(btn => {
+    const name = btn.closest('.product').querySelector('h3').textContent;
+    const active = favorites.includes(name);
+    btn.classList.toggle('active', active);
+    btn.textContent = active ? '♥ Favorito' : '♡ Favorito';
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  if (!signedIn) {
+    favoriteList.innerHTML = '<strong>Inicia sesión para ver tus favoritos</strong><p class="notice">Tus favoritos estarán asociados a tu cuenta.</p>';
+  } else if (!favorites.length) {
+    favoriteList.innerHTML = '<strong>Aún no tienes favoritos</strong><p class="notice">Usa el botón “Favorito” en los productos del catálogo.</p>';
+  } else {
+    favoriteList.innerHTML = favorites.map(name => `<div class="favorite-row"><strong>${escapeHtml(name)}</strong><span>♥</span></div>`).join('');
+  }
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+async function loadFavorites() {
+  if (!currentUser) { favorites = []; renderAccount(); return; }
+  const { data, error } = await supabaseClient.from('favoritos').select('perfume_nombre').order('creado_en', { ascending: false });
+  if (error) {
+    accountStatus.textContent = 'No se pudieron cargar los favoritos: ' + error.message;
+    return;
+  }
+  favorites = (data || []).map(row => row.perfume_nombre);
+  accountStatus.textContent = '';
+  renderAccount();
+}
+
+document.getElementById('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+  const password = document.getElementById('registerPassword').value;
+  const message = document.getElementById('registerMessage');
+  message.textContent = 'Creando cuenta…';
+  const { data, error } = await supabaseClient.auth.signUp({ email, password });
+  if (error) { message.textContent = 'No se pudo crear la cuenta: ' + error.message; return; }
+  document.getElementById('registerPassword').value = '';
+  if (data.session) {
+    message.textContent = 'Cuenta creada correctamente. Ya puedes guardar favoritos.';
+  } else {
+    message.textContent = 'Cuenta creada. Revisa tu correo para confirmar el registro y después inicia sesión.';
+  }
 });
-document.getElementById('logoutAccount').addEventListener('click',()=>{demoProfile=null;localStorage.removeItem(PROFILE_KEY);renderAccount();});
-document.querySelectorAll('.favorite-btn').forEach(btn=>btn.addEventListener('click',()=>{
- const name=btn.closest('.product').querySelector('h3').textContent;
- favorites=favorites.includes(name)?favorites.filter(item=>item!==name):[...favorites,name];
- try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(favorites));}catch(e){}
- renderAccount();
+
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const message = document.getElementById('loginMessage');
+  message.textContent = 'Iniciando sesión…';
+  const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error) { message.textContent = 'No se pudo iniciar sesión: ' + error.message; return; }
+  document.getElementById('loginPassword').value = '';
+  message.textContent = '';
+});
+
+document.getElementById('logoutAccount').addEventListener('click', async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) accountStatus.textContent = 'No se pudo cerrar sesión: ' + error.message;
+});
+
+document.querySelectorAll('.favorite-btn').forEach(btn => btn.addEventListener('click', async () => {
+  if (!currentUser) {
+    accountStatus.textContent = 'Primero crea una cuenta o inicia sesión para guardar favoritos.';
+    document.getElementById('cuenta').scrollIntoView({ behavior: 'smooth' });
+    showAuthMode('login');
+    return;
+  }
+  const name = btn.closest('.product').querySelector('h3').textContent;
+  btn.disabled = true;
+  const alreadySaved = favorites.includes(name);
+  let result;
+  if (alreadySaved) {
+    result = await supabaseClient.from('favoritos').delete().eq('user_id', currentUser.id).eq('perfume_nombre', name);
+  } else {
+    result = await supabaseClient.from('favoritos').insert({ user_id: currentUser.id, perfume_nombre: name });
+  }
+  btn.disabled = false;
+  if (result.error) {
+    accountStatus.textContent = 'No se pudo actualizar el favorito: ' + result.error.message;
+    return;
+  }
+  accountStatus.textContent = alreadySaved ? 'Favorito eliminado.' : 'Favorito guardado en tu cuenta.';
+  await loadFavorites();
 }));
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  currentUser = session?.user || null;
+  renderAccount();
+  if (currentUser) loadFavorites();
+  else accountStatus.textContent = 'Inicia sesión para guardar tus favoritos.';
+});
+
+// Recupera la sesión guardada al volver a cargar la página.
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) accountStatus.textContent = 'No se pudo recuperar la sesión: ' + error.message;
+  currentUser = data?.session?.user || null;
+  renderAccount();
+  if (currentUser) loadFavorites();
+});
 renderAccount();
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
