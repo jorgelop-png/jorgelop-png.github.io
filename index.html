@@ -38,20 +38,34 @@ h2{font:normal clamp(32px,4vw,46px) Georgia,serif;margin:12px 0}
 .product{background:#fff;border:1px solid var(--line);padding:13px;display:flex;flex-direction:column}
 .product-art{height:235px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .product-art:before{content:"";position:absolute;width:175px;height:175px;border-radius:50%;background:#ffffff65}
+.product-art{background:linear-gradient(145deg,#f8f3ef,#eee5df)}
+.product-art:after{content:"";position:absolute;bottom:28px;width:112px;height:12px;border-radius:50%;background:#00000012;filter:blur(5px)}
+.bottle{transition:transform .35s ease}
+.product:hover .bottle{transform:translateY(-5px) scale(1.04)}
 .bottle{width:82px;height:139px;border-radius:15px 15px 10px 10px;position:relative;z-index:1;box-shadow:12px 15px 18px #0002;display:flex;align-items:center;justify-content:center}
 .bottle:before{content:"";position:absolute;top:-22px;width:27px;height:25px;background:linear-gradient(90deg,#43372d,#c4ad91,#43372d);border-radius:3px 3px 0 0}
 .bottle:after{content:"ÉLIXIR";font:10px Georgia,serif;letter-spacing:2px;color:#fff;text-shadow:0 1px 3px #333}
-.product h3{font:normal 22px Georgia,serif;margin:17px 5px 6px}
+.product-brand{font-size:9px;letter-spacing:1.8px;color:var(--gold);margin:15px 5px 0;font-weight:bold}.product h3{font:normal 22px Georgia,serif;margin:6px 5px 6px}
 .notes{font-size:12px;color:var(--muted);margin:0 5px 12px;line-height:1.5}
 .product-bottom{display:flex;align-items:center;justify-content:space-between;margin: auto 5px 5px;gap:10px}
 .price{font-weight:bold}.add{background:transparent;border:1px solid var(--ink);padding:9px 12px;font-size:11px;text-transform:uppercase}.add:hover{background:var(--ink);color:white}
 .about{background:#eee4dc;max-width:none;padding:65px 24px}.about-inner{max-width:950px;margin:auto;text-align:center}.about p{max-width:700px;margin:15px auto;color:#685d58;line-height:1.9}
+.account-preview{background:#fff;border:1px solid var(--line);padding:28px;max-width:760px;margin:30px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+.account-preview h3{font:normal 24px Georgia,serif;margin:0 0 10px}
+.account-preview p{color:var(--muted);font-size:13px;line-height:1.7}
+.preview-field{display:block;margin:15px 0;color:var(--muted);font-size:12px}
+.preview-field input{display:block;width:100%;padding:12px;border:1px solid var(--line);background:var(--cream);margin-top:7px;font:inherit;color:var(--ink)}
+.preview-note{background:#f4eee7;border-left:3px solid var(--gold);padding:12px 14px;font-size:12px;line-height:1.6;color:#66574b}
+.preview-action{display:inline-block;background:#e9e3dd;color:#776b62;padding:12px 16px;border:0;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:not-allowed}
+.preview-favorite{border:1px solid var(--line);padding:16px;background:var(--cream);margin-top:15px}
+.preview-favorite strong{font:normal 19px Georgia,serif;display:block;margin-bottom:5px}
 .contact{max-width:1160px;margin:auto;padding:75px 24px;text-align:center}.contact p{color:var(--muted);line-height:1.7}
 footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;font-size:12px;letter-spacing:1px}
 .modal-bg{position:fixed;inset:0;background:#0008;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}.modal-bg.open{display:flex}
 .modal{background:var(--cream);width:min(480px,100%);padding:28px;max-height:85vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:30px}.close{border:0;background:none;font-size:25px}.cart-items{padding:10px 0}.cart-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;gap:12px;font-size:14px}.cart-actions{display:flex;gap:10px;flex-wrap:wrap}.cart-actions button{flex:1;min-width:120px;padding:12px;border:1px solid var(--ink);background:var(--ink);color:white}.cart-actions .secondary{background:transparent;color:var(--ink)}
 .notice{font-size:12px;color:var(--muted);line-height:1.6}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:45px;gap:30px}.hero-art{min-height:330px}.products{grid-template-columns:repeat(2,1fr)}.links{display:none;position:absolute;top:65px;left:0;right:0;background:var(--cream);padding:20px 24px;flex-direction:column;border-bottom:1px solid var(--line)}.links.show{display:flex}.menu-btn{display:block}.nav{padding:14px 18px}}
+@media(max-width:600px){.account-preview{grid-template-columns:1fr;padding:20px}}
 @media(max-width:480px){.products{grid-template-columns:1fr}.product-art{height:220px}.logo{font-size:21px}.cart{padding:9px 11px}}
 </style>
 </head>
@@ -60,7 +74,7 @@ footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;f
   <nav class="nav" aria-label="Navegación principal">
     <a class="logo" href="#inicio">ÉLIXIR<span>.</span></a>
     <div class="links" id="navLinks">
-      <a href="#inicio">Inicio</a><a href="#coleccion">Colección</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+      <a href="#inicio">Inicio</a><a href="#coleccion">Colección</a><a href="#nosotros">Nosotros</a><a href="#cuenta">Mi cuenta</a><a href="#contacto">Contacto</a>
     </div>
     <div style="display:flex;align-items:center;gap:12px">
       <button class="cart" id="openCart" aria-label="Abrir carrito">Carrito (<span id="cartCount">0</span>)</button>
@@ -95,37 +109,91 @@ footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;f
   </div>
   <div class="products" id="products">
     <article class="product" data-category="mujer">
-      <div class="product-art" style="background:#e9d9df"><div class="bottle" style="background:linear-gradient(90deg,#a85f76,#edb8c8,#a85f76)"></div></div>
-      <h3>Rose Élégance</h3><p class="notes">Floral · Rosa · Vainilla</p>
-      <div class="product-bottom"><span class="price">$899 MXN</span><button class="add" data-name="Rose Élégance" data-price="899">Agregar</button></div>
-    </article>
-    <article class="product" data-category="hombre">
-      <div class="product-art" style="background:#d9e0df"><div class="bottle" style="background:linear-gradient(90deg,#243d3b,#75918a,#243d3b)"></div></div>
-      <h3>深 Ocean Noir</h3><p class="notes">Amaderado · Cítrico · Fresco</p>
-      <div class="product-bottom"><span class="price">$1,090 MXN</span><button class="add" data-name="Ocean Noir" data-price="1090">Agregar</button></div>
-    </article>
-    <article class="product" data-category="unisex">
-      <div class="product-art" style="background:#e9dfcb"><div class="bottle" style="background:linear-gradient(90deg,#98734b,#d9bd8d,#98734b)"></div></div>
-      <h3>Amber Essence</h3><p class="notes">Ámbar · Especias · Madera</p>
-      <div class="product-bottom"><span class="price">$950 MXN</span><button class="add" data-name="Amber Essence" data-price="950">Agregar</button></div>
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#d88ab4,#f5c8dc 48%,#b85d91)" aria-hidden="true"></div></div>
+      <p class="product-brand">ARIANA GRANDE</p><h3>Thank U, Next</h3><p class="notes">Eau de Parfum · 100 ml · Dulce y frutal</p>
+      <div class="product-bottom"><span class="price">$1,099 MXN</span><button class="add" data-name="Ariana Grande Thank U, Next EDP 100 ml" data-price="1099">Agregar</button></div>
     </article>
     <article class="product" data-category="mujer">
-      <div class="product-art" style="background:#eadbd0"><div class="bottle" style="background:linear-gradient(90deg,#9d6e4d,#dfb48c,#9d6e4d)"></div></div>
-      <h3>Vanilla Dreams</h3><p class="notes">Dulce · Vainilla · Caramelo</p>
-      <div class="product-bottom"><span class="price">$820 MXN</span><button class="add" data-name="Vanilla Dreams" data-price="820">Agregar</button></div>
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#e9a9bd,#ffe1e8 48%,#d47e9a)" aria-hidden="true"></div></div>
+      <p class="product-brand">VERSACE</p><h3>Bright Crystal</h3><p class="notes">Eau de Toilette · 90 ml · Floral y fresco</p>
+      <div class="product-bottom"><span class="price">$1,399 MXN</span><button class="add" data-name="Versace Bright Crystal EDT 90 ml" data-price="1399">Agregar</button></div>
+    </article>
+    <article class="product" data-category="mujer">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#d8c9a7,#f6efdc 48%,#b9a77f)" aria-hidden="true"></div></div>
+      <p class="product-brand">MOSCHINO</p><h3>Toy 2</h3><p class="notes">Eau de Parfum · 100 ml · Floral y almizclado</p>
+      <div class="product-bottom"><span class="price">$1,099 MXN</span><button class="add" data-name="Moschino Toy 2 EDP 100 ml" data-price="1099">Agregar</button></div>
+    </article>
+    <article class="product" data-category="mujer">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#5a9fca,#b8e5f4 48%,#4b88b0)" aria-hidden="true"></div></div>
+      <p class="product-brand">DOLCE &amp; GABBANA</p><h3>Light Blue</h3><p class="notes">Eau de Toilette · 100 ml · Cítrico y fresco</p>
+      <div class="product-bottom"><span class="price">$1,599 MXN</span><button class="add" data-name="Dolce & Gabbana Light Blue EDT 100 ml" data-price="1599">Agregar</button></div>
     </article>
     <article class="product" data-category="hombre">
-      <div class="product-art" style="background:#d7dce4"><div class="bottle" style="background:linear-gradient(90deg,#39465d,#9ca9bd,#39465d)"></div></div>
-      <h3>Blue Intense</h3><p class="notes">Aromático · Marino · Especias</p>
-      <div class="product-bottom"><span class="price">$1,150 MXN</span><button class="add" data-name="Blue Intense" data-price="1150">Agregar</button></div>
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#075b78,#19b7d0 48%,#06445f)" aria-hidden="true"></div></div>
+      <p class="product-brand">VERSACE</p><h3>Eros</h3><p class="notes">Eau de Toilette · 100 ml · Aromático y amaderado</p>
+      <div class="product-bottom"><span class="price">$1,699 MXN</span><button class="add" data-name="Versace Eros EDT 100 ml" data-price="1699">Agregar</button></div>
+    </article>
+    <article class="product" data-category="hombre">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#262522,#625d51 48%,#171716)" aria-hidden="true"></div></div>
+      <p class="product-brand">MONTBLANC</p><h3>Explorer</h3><p class="notes">Eau de Parfum · 100 ml · Amaderado y fresco</p>
+      <div class="product-bottom"><span class="price">$1,299 MXN</span><button class="add" data-name="Montblanc Explorer EDP 100 ml" data-price="1299">Agregar</button></div>
+    </article>
+    <article class="product" data-category="hombre">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#101c35,#304d79 48%,#080e1c)" aria-hidden="true"></div></div>
+      <p class="product-brand">DIOR</p><h3>Sauvage</h3><p class="notes">Eau de Toilette · 100 ml · Fresco y especiado</p>
+      <div class="product-bottom"><span class="price">$3,099 MXN</span><button class="add" data-name="Dior Sauvage EDT 100 ml" data-price="3099">Agregar</button></div>
+    </article>
+    <article class="product" data-category="hombre">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#25272b,#777a7d 48%,#17191d)" aria-hidden="true"></div></div>
+      <p class="product-brand">CAROLINA HERRERA</p><h3>212 NYC Men</h3><p class="notes">Eau de Toilette · Aromático y fresco</p>
+      <div class="product-bottom"><span class="price">$2,499 MXN</span><button class="add" data-name="Carolina Herrera 212 NYC Men EDT" data-price="2499">Agregar</button></div>
     </article>
     <article class="product" data-category="unisex">
-      <div class="product-art" style="background:#e4dcd4"><div class="bottle" style="background:linear-gradient(90deg,#66584c,#b5a28d,#66584c)"></div></div>
-      <h3>Pure Musk</h3><p class="notes">Almizcle · Limpio · Suave</p>
-      <div class="product-bottom"><span class="price">$990 MXN</span><button class="add" data-name="Pure Musk" data-price="990">Agregar</button></div>
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#d8d2bd,#f5f1e5 48%,#b8b29f)" aria-hidden="true"></div></div>
+      <p class="product-brand">CALVIN KLEIN</p><h3>CK One</h3><p class="notes">Eau de Toilette · 100 ml · Cítrico y limpio</p>
+      <div class="product-bottom"><span class="price">$1,299 MXN</span><button class="add" data-name="Calvin Klein CK One EDT 100 ml" data-price="1299">Agregar</button></div>
+    </article>
+    <article class="product" data-category="unisex">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#8a431b,#d58a3c 48%,#6c2f13)" aria-hidden="true"></div></div>
+      <p class="product-brand">LATTAFA</p><h3>Khamrah</h3><p class="notes">Eau de Parfum · 100 ml · Dulce y especiado</p>
+      <div class="product-bottom"><span class="price">$799 MXN</span><button class="add" data-name="Lattafa Khamrah EDP 100 ml" data-price="799">Agregar</button></div>
+    </article>
+    <article class="product" data-category="unisex">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#6b3928,#b77b52 48%,#48251d)" aria-hidden="true"></div></div>
+      <p class="product-brand">MAISON MARGIELA</p><h3>Replica By the Fireplace</h3><p class="notes">Eau de Toilette · Amaderado y cálido</p>
+      <div class="product-bottom"><span class="price">$2,999 MXN</span><button class="add" data-name="Maison Margiela Replica By the Fireplace" data-price="2999">Agregar</button></div>
+    </article>
+    <article class="product" data-category="unisex">
+      <div class="product-art"><div class="bottle" style="background:linear-gradient(100deg,#30251f,#71513c 48%,#1b1512)" aria-hidden="true"></div></div>
+      <p class="product-brand">TOM FORD</p><h3>Oud Wood</h3><p class="notes">Eau de Parfum · 50 ml · Amaderado y especiado</p>
+      <div class="product-bottom"><span class="price">$8,499 MXN</span><button class="add" data-name="Tom Ford Oud Wood EDP 50 ml" data-price="8499">Agregar</button></div>
     </article>
   </div>
-  <p class="notice" style="text-align:center;margin-top:22px">Precios y nombres de ejemplo: cámbialos por tu inventario real antes de publicar.</p>
+  <p class="notice" style="text-align:center;margin-top:22px">Precios de referencia en MXN, sujetos a cambios según tienda, presentación y disponibilidad. Los frascos son ilustraciones decorativas con colores inspirados en cada fragancia.</p>
+</section>
+
+<section class="section" id="cuenta">
+  <div class="section-head">
+    <div class="eyebrow">Tu espacio personal</div><h2>Una cuenta, tus favoritos.</h2>
+    <p>En una siguiente etapa podrás crear una cuenta y conservar los perfumes que quieras consultar después.</p>
+  </div>
+  <div class="preview-note"><strong>Función en desarrollo.</strong> Esta es únicamente una vista previa del futuro registro. No envía, almacena ni comparte información. La autenticación se incorporará posteriormente con Supabase Auth.</div>
+  <div class="account-preview">
+    <div>
+      <h3>Crear mi cuenta</h3>
+      <p>Así se verá el inicio del recorrido para nuevos clientes de ÉLIXIR.</p>
+      <label class="preview-field">Nombre (opcional)<input type="text" placeholder="Tu nombre" autocomplete="off"></label>
+      <label class="preview-field">Correo electrónico<input type="email" placeholder="nombre@correo.com" autocomplete="off"></label>
+      <p class="notice">La contraseña será gestionada de forma segura por Supabase Auth en la siguiente etapa; esta vista previa no solicita contraseñas.</p>
+      <button class="preview-action" type="button" disabled>Registro próximamente</button>
+    </div>
+    <div>
+      <h3>Mis favoritos</h3>
+      <p>Después de iniciar sesión, cada cliente podrá guardar perfumes del catálogo y volver a consultarlos.</p>
+      <div class="preview-favorite"><strong>Versace Bright Crystal</strong><span class="notes">Eau de Toilette · 90 ml</span><p class="notice">Ejemplo de perfume guardado · Vista ilustrativa</p></div>
+      <p class="notice">Cada persona verá únicamente su propia selección de favoritos.</p>
+    </div>
+  </div>
 </section>
 
 <section class="about" id="nosotros">
