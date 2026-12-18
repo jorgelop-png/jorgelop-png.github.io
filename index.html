@@ -249,6 +249,8 @@ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LKVVap2ULmgZJJ61N6gBRQ_O8p6AMm5
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const cart = [];
 let cartLoadToken = 0;
+// Mantiene control de los guardados en curso para no cerrar sesión antes de que terminen.
+const pendingCartWrites = new Set();
 
 const money = n => n.toLocaleString('es-MX', {
   style: 'currency',
@@ -359,7 +361,10 @@ document.querySelectorAll('.add').forEach(btn => {
     btn.textContent = 'Guardando...';
 
     const product = cart.find(p => p.name === name);
-    const saved = await saveCartItem(product);
+    const savePromise = saveCartItem({ ...product });
+    pendingCartWrites.add(savePromise);
+    const saved = await savePromise;
+    pendingCartWrites.delete(savePromise);
 
     // Si se cambió de cuenta mientras se guardaba, no modificar la interfaz.
     if ((currentUser?.id || null) !== userIdAtClick) {
@@ -527,7 +532,16 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
 });
 
 document.getElementById('logoutAccount').addEventListener('click', async () => {
+  const button = document.getElementById('logoutAccount');
+  button.disabled = true;
+  button.textContent = 'Guardando carrito…';
+
+  // Espera a que terminen los guardados iniciados antes de cerrar la sesión.
+  await Promise.all([...pendingCartWrites]);
+
   const { error } = await supabaseClient.auth.signOut();
+  button.disabled = false;
+  button.textContent = 'Cerrar sesión';
   if (error) accountStatus.textContent = 'No se pudo cerrar sesión: ' + error.message;
 });
 
