@@ -319,9 +319,19 @@ async function loadCart(userId) {
 }
 
 async function saveCartItem(product) {
-  if (!currentUser) return true;
+  // Verifica la sesión directamente con Supabase; no confía sólo en la variable
+  // currentUser, que puede tardar en actualizarse al iniciar sesión.
+  const { data: authData, error: authError } = await supabaseClient.auth.getUser();
+  if (authError) {
+    accountStatus.textContent = 'No se pudo verificar tu sesión: ' + authError.message;
+    return false;
+  }
+  const userId = authData?.user?.id;
+  if (!userId) {
+    accountStatus.textContent = 'El perfume quedó sólo en este navegador. Inicia sesión para guardarlo en tu cuenta.';
+    return false;
+  }
 
-  const userId = currentUser.id;
   const { error } = await supabaseClient
     .from('carrito_items')
     .upsert({
@@ -339,6 +349,7 @@ async function saveCartItem(product) {
     return false;
   }
 
+  accountStatus.textContent = 'Carrito guardado en tu cuenta.';
   return true;
 }
 
@@ -367,7 +378,7 @@ document.querySelectorAll('.add').forEach(btn => {
     pendingCartWrites.delete(savePromise);
 
     // Si se cambió de cuenta mientras se guardaba, no modificar la interfaz.
-    if ((currentUser?.id || null) !== userIdAtClick) {
+    if (userIdAtClick && currentUser?.id !== userIdAtClick) {
       btn.disabled = false;
       btn.textContent = 'Agregar';
       return;
@@ -499,7 +510,7 @@ async function loadFavorites() {
     return;
   }
   favorites = (data || []).map(row => row.perfume_nombre);
-  accountStatus.textContent = '';
+  // No borrar aquí mensajes de error/guardado del carrito.
   renderAccount();
 }
 
