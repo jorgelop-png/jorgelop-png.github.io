@@ -247,35 +247,195 @@ footer{background:var(--ink);color:#f8eee8;padding:28px 24px;text-align:center;f
 const SUPABASE_URL = "https://krxitcdrgojvlfcshuhy.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LKVVap2ULmgZJJ61N6gBRQ_O8p6AMm5"; // Sustituye este texto por tu Publishable key.
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const cart=[];
-const money=n=>n.toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:0});
-const modal=document.getElementById('cartModal');
-function renderCart(){
-  document.getElementById('cartCount').textContent=cart.reduce((s,p)=>s+p.qty,0);
-  const items=document.getElementById('cartItems');
-  if(!cart.length){items.innerHTML='<p class="notice">Aún no has agregado perfumes.</p>';}
-  else{items.innerHTML=cart.map((p,i)=>`<div class="cart-row"><span>${p.name} × ${p.qty}<br><small>${money(p.price)} c/u</small></span><span>${money(p.price*p.qty)} <button aria-label="Quitar ${p.name}" data-remove="${i}" style="border:0;background:none;margin-left:8px">×</button></span></div>`).join('');}
-  document.getElementById('cartTotal').textContent=money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+const cart = [];
+let cartLoadToken = 0;
+
+const money = n => n.toLocaleString('es-MX', {
+  style: 'currency',
+  currency: 'MXN',
+  maximumFractionDigits: 0
+});
+
+const modal = document.getElementById('cartModal');
+
+function renderCart() {
+  document.getElementById('cartCount').textContent =
+    cart.reduce((s, p) => s + p.qty, 0);
+
+  const items = document.getElementById('cartItems');
+
+  if (!cart.length) {
+    items.innerHTML = '<p class="notice">Aún no has agregado perfumes.</p>';
+  } else {
+    items.innerHTML = cart.map((p, i) => `
+      <div class="cart-row">
+        <span>
+          ${escapeHtml(p.name)} × ${p.qty}<br>
+          <small>${money(p.price)} c/u</small>
+        </span>
+        <span>
+          ${money(p.price * p.qty)}
+          <button aria-label="Quitar producto" data-remove="${i}"
+            style="border:0;background:none;margin-left:8px">×</button>
+        </span>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('cartTotal').textContent =
+    money(cart.reduce((s, p) => s + p.price * p.qty, 0));
 }
-document.querySelectorAll('.add').forEach(btn=>btn.addEventListener('click',()=>{
- const name=btn.dataset.name,price=Number(btn.dataset.price),found=cart.find(p=>p.name===name);
- if(found)found.qty++;else cart.push({name,price,qty:1});renderCart();btn.textContent='Agregado ✓';setTimeout(()=>btn.textContent='Agregar',1000);
-}));
-document.getElementById('products').addEventListener('click',e=>{
- const i=e.target.dataset.remove;if(i!==undefined){cart.splice(Number(i),1);renderCart();}
+
+async function loadCart(userId) {
+  if (!userId) return;
+
+  const token = ++cartLoadToken;
+  const { data, error } = await supabaseClient
+    .from('carrito_items')
+    .select('perfume_nombre, precio, cantidad')
+    .eq('user_id', userId);
+
+  if (token !== cartLoadToken || !currentUser || currentUser.id !== userId) {
+    return;
+  }
+
+  if (error) {
+    accountStatus.textContent = 'No se pudo cargar el carrito: ' + error.message;
+    return;
+  }
+
+  cart.length = 0;
+  (data || []).forEach(item => {
+    cart.push({
+      name: item.perfume_nombre,
+      price: Number(item.precio),
+      qty: Number(item.cantidad)
+    });
+  });
+
+  renderCart();
+}
+
+async function saveCartItem(product) {
+  if (!currentUser) return true;
+
+  const userId = currentUser.id;
+  const { error } = await supabaseClient
+    .from('carrito_items')
+    .upsert({
+      user_id: userId,
+      perfume_nombre: product.name,
+      precio: product.price,
+      cantidad: product.qty
+    }, {
+      onConflict: 'user_id,perfume_nombre'
+    });
+
+  if (error) {
+    accountStatus.textContent = 'No se pudo guardar el carrito: ' + error.message;
+    if (currentUser?.id === userId) await loadCart(userId);
+    return false;
+  }
+
+  return true;
+}
+
+document.querySelectorAll('.add').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    if (btn.disabled) return;
+
+    const name = btn.dataset.name;
+    const price = Number(btn.dataset.price);
+    if (!name || !Number.isFinite(price) || price < 0) return;
+
+    const userIdAtClick = currentUser?.id || null;
+    const found = cart.find(p => p.name === name);
+
+    if (found) found.qty++;
+    else cart.push({ name, price, qty: 1 });
+
+    renderCart();
+    btn.disabled = true;
+    btn.textContent = 'Guardando...';
+
+    const product = cart.find(p => p.name === name);
+    const saved = await saveCartItem(product);
+
+    // Si se cambió de cuenta mientras se guardaba, no modificar la interfaz.
+    if ((currentUser?.id || null) !== userIdAtClick) {
+      btn.disabled = false;
+      btn.textContent = 'Agregar';
+      return;
+    }
+
+    btn.textContent = saved ? 'Agregado ✓' : 'Error al guardar';
+    btn.disabled = false;
+    setTimeout(() => { btn.textContent = 'Agregar'; }, 1500);
+  });
 });
-function openCart(){renderCart();modal.classList.add('open')}
-document.getElementById('openCart').addEventListener('click',openCart);
-document.getElementById('contactCart').addEventListener('click',openCart);
-document.getElementById('closeCart').addEventListener('click',()=>modal.classList.remove('open'));
-document.getElementById('continue').addEventListener('click',()=>modal.classList.remove('open'));
-modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
-document.getElementById('copyOrder').addEventListener('click',async()=>{
- const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
- const message='Hola, quiero hacer este pedido:\n'+(cart.length?cart.map(p=>`${p.name} x${p.qty} — ${money(p.price*p.qty)}`).join('\n'):'(sin productos)')+'\nTotal: '+money(total);
- try{await navigator.clipboard.writeText(message);document.getElementById('copyOrder').textContent='¡Pedido copiado!';}
- catch(e){window.prompt('Copia tu pedido:',message);}
+
+document.getElementById('cartItems').addEventListener('click', async e => {
+  const button = e.target.closest('[data-remove]');
+  if (!button) return;
+
+  const index = Number(button.dataset.remove);
+  const product = cart[index];
+  if (!product) return;
+
+  button.disabled = true;
+
+  if (currentUser) {
+    const userId = currentUser.id;
+    const { error } = await supabaseClient
+      .from('carrito_items')
+      .delete()
+      .eq('user_id', userId)
+      .eq('perfume_nombre', product.name);
+
+    if (error) {
+      accountStatus.textContent = 'No se pudo eliminar el producto: ' + error.message;
+      if (currentUser?.id === userId) await loadCart(userId);
+      return;
+    }
+
+    if (currentUser?.id !== userId) return;
+  }
+
+  cart.splice(index, 1);
+  renderCart();
 });
+
+function openCart() {
+  renderCart();
+  modal.classList.add('open');
+}
+
+document.getElementById('openCart').addEventListener('click', openCart);
+document.getElementById('contactCart').addEventListener('click', openCart);
+document.getElementById('closeCart').addEventListener('click', () => modal.classList.remove('open'));
+document.getElementById('continue').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.classList.remove('open');
+});
+
+document.getElementById('copyOrder').addEventListener('click', async () => {
+  const total = cart.reduce((s, p) => s + p.price * p.qty, 0);
+  const message =
+    'Hola, quiero hacer este pedido:\n' +
+    (cart.length
+      ? cart.map(p => `${p.name} x${p.qty} — ${money(p.price * p.qty)}`).join('\n')
+      : '(sin productos)') +
+    '\nTotal: ' + money(total);
+
+  try {
+    await navigator.clipboard.writeText(message);
+    document.getElementById('copyOrder').textContent = '¡Pedido copiado!';
+  } catch (e) {
+    window.prompt('Copia tu pedido:', message);
+  }
+});
+
+renderCart();
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
  document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
  document.querySelectorAll('.product').forEach(card=>card.hidden=btn.dataset.filter!=='todos'&&card.dataset.category!==btn.dataset.filter);
@@ -414,21 +574,61 @@ document.querySelectorAll('.favorite-btn').forEach(btn => btn.addEventListener('
   await loadFavorites();
 }));
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-  currentUser = session?.user || null;
+function applyUserSession(session) {
+  const nextUser = session?.user || null;
+  const previousUserId = currentUser?.id || null;
+  const nextUserId = nextUser?.id || null;
+  const accountChanged = previousUserId !== nextUserId;
+
+  currentUser = nextUser;
+
+  if (accountChanged) {
+    cartLoadToken++;
+    cart.length = 0;
+    favorites = [];
+    renderCart();
+  }
+
   renderAccount();
-  if (currentUser) loadFavorites();
-  else accountStatus.textContent = 'Inicia sesión para guardar tus favoritos.';
+
+  if (currentUser) {
+    const userId = currentUser.id;
+
+    // Diferir las consultas para no bloquear el cambio de sesión de Supabase.
+    setTimeout(() => {
+      if (currentUser?.id !== userId) return;
+      loadCart(userId);
+      loadFavorites();
+    }, 0);
+
+    accountStatus.textContent = 'Sesión iniciada correctamente.';
+  } else {
+    cartLoadToken++;
+    cart.length = 0;
+    favorites = [];
+    renderCart();
+    renderAccount();
+    accountStatus.textContent =
+      'Inicia sesión para guardar tus favoritos y tu carrito.';
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  applyUserSession(session);
 });
 
-// Recupera la sesión guardada al volver a cargar la página.
 supabaseClient.auth.getSession().then(({ data, error }) => {
-  if (error) accountStatus.textContent = 'No se pudo recuperar la sesión: ' + error.message;
-  currentUser = data?.session?.user || null;
-  renderAccount();
-  if (currentUser) loadFavorites();
+  if (error) {
+    accountStatus.textContent =
+      'No se pudo recuperar la sesión: ' + error.message;
+    return;
+  }
+
+  applyUserSession(data?.session || null);
 });
+
 renderAccount();
-document.getElementById('year').textContent=new Date().getFullYear();
+renderCart();
+document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 </body></html>
